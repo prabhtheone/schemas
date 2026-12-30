@@ -51,6 +51,12 @@ Plan gates: the read needs `BlowhornAnalyticsReports` above 0 (403 with
 `planRequirement`); `workspace` scope also needs `BlowhornAnalyticsRollup` above
 0. Authorization is View Ledger Entries in the session organization.
 
+A report document carries no figure or post title read from a source whose storage
+limit has `exportable` false (today a person's own LinkedIn figures from the API), so
+no report, email of it or share of it carries them. A snapshot is frozen from a report
+document, and the storage limit deletion of the history contract removes the figures and
+post titles a limit covers from the snapshot as well as from the tables.
+
 ## Snapshots
 
 When a month or a quarter closes, the account service freezes its report in the
