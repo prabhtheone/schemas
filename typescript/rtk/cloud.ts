@@ -4997,7 +4997,7 @@ export type GetUserCredentialsApiResponse = /** status 200 Credentials response 
     orgOwner?: string;
     /** Credential type (e.g. token, basic, AWS). A value of `ManagedCredentialType` marks a managed credential. */
     type: string;
-    /** Key-value pairs containing the sensitive credential data. `getCredentialById` returns it to a caller who may read the credential, except that a `linkedin-oauth` credential's `refreshToken` and `refreshTokenExpiresAt` are never returned by any read. Planned and not yet served (layer5io/meshery-cloud#6856): `getUserCredentials` omits it for a managed credential. Today the list returns it for every credential. */
+    /** Key-value pairs containing the sensitive credential data. `getCredentialById` returns it to a caller who may read the credential, except that a `linkedin-oauth` credential's `refreshToken`, `refreshTokenExpiresAt` and `memberEmailDigest` are never returned by any read. Planned and not yet served (layer5io/meshery-cloud#6856): `getUserCredentials` omits it for a managed credential. Today the list returns it for every credential. */
     secret?: object;
     /** Opaque version marker of the credential's `type` and `secret`, computed by the server and changed by every write that changes either. Send it back as `expectedFingerprint` on `updateUserCredential` to make the write conditional. Clients compare it for equality only and never interpret it. */
     fingerprint?: string;
@@ -5040,7 +5040,7 @@ export type SaveUserCredentialApiResponse = /** status 201 Credential saved */ {
   orgOwner?: string;
   /** Credential type (e.g. token, basic, AWS). A value of `ManagedCredentialType` marks a managed credential. */
   type: string;
-  /** Key-value pairs containing the sensitive credential data. `getCredentialById` returns it to a caller who may read the credential, except that a `linkedin-oauth` credential's `refreshToken` and `refreshTokenExpiresAt` are never returned by any read. Planned and not yet served (layer5io/meshery-cloud#6856): `getUserCredentials` omits it for a managed credential. Today the list returns it for every credential. */
+  /** Key-value pairs containing the sensitive credential data. `getCredentialById` returns it to a caller who may read the credential, except that a `linkedin-oauth` credential's `refreshToken`, `refreshTokenExpiresAt` and `memberEmailDigest` are never returned by any read. Planned and not yet served (layer5io/meshery-cloud#6856): `getUserCredentials` omits it for a managed credential. Today the list returns it for every credential. */
   secret?: object;
   /** Opaque version marker of the credential's `type` and `secret`, computed by the server and changed by every write that changes either. Send it back as `expectedFingerprint` on `updateUserCredential` to make the write conditional. Clients compare it for equality only and never interpret it. */
   fingerprint?: string;
@@ -5080,7 +5080,7 @@ export type UpdateUserCredentialApiResponse = /** status 200 Credential updated 
   orgOwner?: string;
   /** Credential type (e.g. token, basic, AWS). A value of `ManagedCredentialType` marks a managed credential. */
   type: string;
-  /** Key-value pairs containing the sensitive credential data. `getCredentialById` returns it to a caller who may read the credential, except that a `linkedin-oauth` credential's `refreshToken` and `refreshTokenExpiresAt` are never returned by any read. Planned and not yet served (layer5io/meshery-cloud#6856): `getUserCredentials` omits it for a managed credential. Today the list returns it for every credential. */
+  /** Key-value pairs containing the sensitive credential data. `getCredentialById` returns it to a caller who may read the credential, except that a `linkedin-oauth` credential's `refreshToken`, `refreshTokenExpiresAt` and `memberEmailDigest` are never returned by any read. Planned and not yet served (layer5io/meshery-cloud#6856): `getUserCredentials` omits it for a managed credential. Today the list returns it for every credential. */
   secret?: object;
   /** Opaque version marker of the credential's `type` and `secret`, computed by the server and changed by every write that changes either. Send it back as `expectedFingerprint` on `updateUserCredential` to make the write conditional. Clients compare it for equality only and never interpret it. */
   fingerprint?: string;
@@ -5125,7 +5125,7 @@ export type GetCredentialByIdApiResponse = /** status 200 Credential response */
   orgOwner?: string;
   /** Credential type (e.g. token, basic, AWS). A value of `ManagedCredentialType` marks a managed credential. */
   type: string;
-  /** Key-value pairs containing the sensitive credential data. `getCredentialById` returns it to a caller who may read the credential, except that a `linkedin-oauth` credential's `refreshToken` and `refreshTokenExpiresAt` are never returned by any read. Planned and not yet served (layer5io/meshery-cloud#6856): `getUserCredentials` omits it for a managed credential. Today the list returns it for every credential. */
+  /** Key-value pairs containing the sensitive credential data. `getCredentialById` returns it to a caller who may read the credential, except that a `linkedin-oauth` credential's `refreshToken`, `refreshTokenExpiresAt` and `memberEmailDigest` are never returned by any read. Planned and not yet served (layer5io/meshery-cloud#6856): `getUserCredentials` omits it for a managed credential. Today the list returns it for every credential. */
   secret?: object;
   /** Opaque version marker of the credential's `type` and `secret`, computed by the server and changed by every write that changes either. Send it back as `expectedFingerprint` on `updateUserCredential` to make the write conditional. Clients compare it for equality only and never interpret it. */
   fingerprint?: string;
@@ -5151,7 +5151,7 @@ export type TransferCredentialOwnershipApiResponse = /** status 200 Credential o
   orgOwner?: string;
   /** Credential type (e.g. token, basic, AWS). A value of `ManagedCredentialType` marks a managed credential. */
   type: string;
-  /** Key-value pairs containing the sensitive credential data. `getCredentialById` returns it to a caller who may read the credential, except that a `linkedin-oauth` credential's `refreshToken` and `refreshTokenExpiresAt` are never returned by any read. Planned and not yet served (layer5io/meshery-cloud#6856): `getUserCredentials` omits it for a managed credential. Today the list returns it for every credential. */
+  /** Key-value pairs containing the sensitive credential data. `getCredentialById` returns it to a caller who may read the credential, except that a `linkedin-oauth` credential's `refreshToken`, `refreshTokenExpiresAt` and `memberEmailDigest` are never returned by any read. Planned and not yet served (layer5io/meshery-cloud#6856): `getUserCredentials` omits it for a managed credential. Today the list returns it for every credential. */
   secret?: object;
   /** Opaque version marker of the credential's `type` and `secret`, computed by the server and changed by every write that changes either. Send it back as `expectedFingerprint` on `updateUserCredential` to make the write conditional. Clients compare it for equality only and never interpret it. */
   fingerprint?: string;
@@ -12626,6 +12626,10 @@ export type ListActivitiesApiResponse = /** status 200 A page of activities */ {
     contentItemId?: string;
     /** The post's title or opening text, for display; omitted when unknown. */
     title?: string;
+    /** How the `title` was obtained, so a storage limit on post text covers a title read from an API and leaves one read from an export. Set with the title by the write that sets it; omitted when there is no title or its source was never recorded. */
+    titleSource?: "export" | "api" | "page";
+    /** When the `title` was read from its source, the instant a `postText` storage limit compares. A write that carries an identical title still moves it; no other write does. */
+    titleReadAt?: string | null;
     /** Address of the post, for display; omitted when unknown. */
     link?: string;
     /** The post's type as the platform or export gives it (for example `Organic`); null until one is named, then the last one named is kept. */
@@ -12729,6 +12733,10 @@ export type UpsertActivitiesApiResponse = /** status 200 The stored activities *
     contentItemId?: string;
     /** The post's title or opening text, for display; omitted when unknown. */
     title?: string;
+    /** How the `title` was obtained, so a storage limit on post text covers a title read from an API and leaves one read from an export. Set with the title by the write that sets it; omitted when there is no title or its source was never recorded. */
+    titleSource?: "export" | "api" | "page";
+    /** When the `title` was read from its source, the instant a `postText` storage limit compares. A write that carries an identical title still moves it; no other write does. */
+    titleReadAt?: string | null;
     /** Address of the post, for display; omitted when unknown. */
     link?: string;
     /** The post's type as the platform or export gives it (for example `Organic`); null until one is named, then the last one named is kept. */
@@ -12777,6 +12785,10 @@ export type UpsertActivitiesApiArg = {
       contentItemId?: string;
       /** The post's title or opening text, for display; omitted when unknown. */
       title?: string;
+      /** How the `title` was obtained. Required with `title`: a write that carries `title` carries `titleSource` and `titleReadAt`, and the stored values are replaced with the title. A write with no `title` keeps all three. */
+      titleSource?: "export" | "api" | "page";
+      /** When the `title` was read from its source. Required with `title`. */
+      titleReadAt?: string | null;
       /** Address of the post, for display; omitted when unknown. */
       link?: string;
       /** The post's type as the platform or export gives it (for example `Organic`); omitted or null keeps the stored value. */
@@ -13759,6 +13771,10 @@ export type ListAnalyticsTakeOutApiResponse = /** status 200 A page of one table
     contentItemId?: string;
     /** The post's title or opening text, for display; omitted when unknown. */
     title?: string;
+    /** How the `title` was obtained, so a storage limit on post text covers a title read from an API and leaves one read from an export. Set with the title by the write that sets it; omitted when there is no title or its source was never recorded. */
+    titleSource?: "export" | "api" | "page";
+    /** When the `title` was read from its source, the instant a `postText` storage limit compares. A write that carries an identical title still moves it; no other write does. */
+    titleReadAt?: string | null;
     /** Address of the post, for display; omitted when unknown. */
     link?: string;
     /** The post's type as the platform or export gives it (for example `Organic`); null until one is named, then the last one named is kept. */
